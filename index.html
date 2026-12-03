@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8fc" />
+    <meta name="description" content="Manage The Future Innovators student records, fees, and printable slips." />
+    <title>The Future Innovators — Student Management</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <section class="login-screen" id="login-screen" aria-labelledby="login-title">
+      <div class="login-layout">
+      <div class="login-card">
+        <div class="login-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 35.5 12v16L20 36.5 4.5 28V12L20 3.5Z" fill="currentColor" opacity=".14"/><path d="m20 8 10.2 5.7v12.6L20 32l-10.2-5.7V13.7L20 8Z" stroke="currentColor" stroke-width="2.2"/><path d="m14.3 21 3.7 3.7 8-9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></svg>
+          </span>
+          <span class="brand-copy"><strong>The Future Innovators</strong><small>Learning center</small></span>
+        </div>
+        <div class="login-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div>
+        <p class="eyebrow">ADMINISTRATOR ACCESS</p>
+        <h1 id="login-title">Welcome back</h1>
+        <p class="login-subtitle">Sign in to manage student records and fee payments.</p>
+        <form id="login-form" class="login-form">
+          <div class="login-field"><label for="login-id">Login ID</label><input id="login-id" name="loginId" type="text" placeholder="Enter your login ID" autocomplete="username" autocapitalize="off" spellcheck="false" required /></div>
+          <div class="login-field"><label for="login-password">Password</label><input id="login-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required /></div>
+          <p class="login-error" id="login-error" role="alert" aria-live="polite"></p>
+          <button class="button button-primary login-submit" type="submit">Sign in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+        <div class="login-footnote"><span class="online-dot"></span>Administrator account required</div>
+      </div>
+      <section class="campus-showcase login-showcase" id="campus-showcase" aria-label="The Future Innovators classroom highlights">
+        <div class="showcase-copy">
+          <p class="showcase-kicker"><span class="online-dot"></span>THE FUTURE INNOVATORS</p>
+          <h2 id="showcase-title">Building ideas together</h2>
+          <p class="showcase-description" id="showcase-description">Hands-on robotics projects turn curiosity into confidence.</p>
+          <div class="showcase-controls">
+            <button class="showcase-arrow" id="showcase-prev" type="button" aria-label="Previous classroom photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+            <div class="showcase-dots" id="showcase-dots" role="group" aria-label="Choose a classroom photo"></div>
+            <button class="showcase-arrow" id="showcase-next" type="button" aria-label="Next classroom photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="showcase-photo-pane">
+          <div class="showcase-photo" id="showcase-photo" aria-live="polite"></div>
+          <div class="showcase-photo-shade"></div>
+          <span class="showcase-count" id="showcase-count">01 / 05</span>
+          <span class="showcase-photo-label">Curiosity in action</span>
+        </div>
+      </section>
+      </div>
+      <p class="login-copyright">The Future Innovators · Student Management</p>
+    </section>
+
+    <div class="app-shell" id="app-shell" hidden>
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="The Future Innovators home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 35.5 12v16L20 36.5 4.5 28V12L20 3.5Z" fill="currentColor" opacity=".14"/><path d="m20 8 10.2 5.7v12.6L20 32l-10.2-5.7V13.7L20 8Z" stroke="currentColor" stroke-width="2.2"/><path d="m14.3 21 3.7 3.7 8-9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></svg>
+          </span>
+          <span class="brand-copy"><strong>The Future Innovators</strong><small>Learning center</small></span>
+        </a>
+
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="nav-list">
+          <button class="nav-item active" type="button" data-view="students">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg></span>
+            <span>Students</span><span class="nav-count" id="student-nav-count">0</span>
+          </button>
+          <button class="nav-item" type="button" data-view="fees">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9.5h17M7 14h4"/></svg></span>
+            <span>Fee management</span><span class="nav-dot" id="fee-nav-dot" aria-label="Pending fees"></span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="storage-card">
+            <span class="storage-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5h14v15H5zM8 4.5v5h8v-5M8 19.5v-6h8v6"/></svg></span>
+            <div><strong>Saved on this device</strong><small>Your records stay in this browser</small></div>
+            <span class="online-dot" aria-hidden="true"></span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-avatar">FI</span>
+            <span class="profile-copy"><strong>Administrator</strong><small>The Future Innovators</small></span>
+            <span class="profile-more" aria-hidden="true">•••</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark small" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 35.5 12v16L20 36.5 4.5 28V12L20 3.5Z" fill="currentColor" opacity=".14"/><path d="m20 8 10.2 5.7v12.6L20 32l-10.2-5.7V13.7L20 8Z" stroke="currentColor" stroke-width="2.2"/><path d="m14.3 21 3.7 3.7 8-9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></svg></span><strong>The Future Innovators</strong></div>
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Students</strong></div>
+          <div class="topbar-right"><span class="today-label" id="today-label"></span><button class="logout-button" id="logout-button" type="button" title="Sign out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h5M14 8l4 4-4 4M8 12h10"/></svg><span>Sign out</span></button><span class="topbar-avatar">FI</span></div>
+        </header>
+
+        <div class="page-content">
+          <section class="page-heading">
+            <div>
+              <p class="eyebrow">STUDENT ADMINISTRATION</p>
+              <h1 id="page-title">Student records</h1>
+              <p class="page-subtitle" id="page-subtitle">Manage your learners, track fees, and keep every record in one place.</p>
+            </div>
+            <div class="heading-actions">
+              <button class="button button-outline" id="export-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M8 10.5l4 4 4-4M4.5 15.5v4h15v-4"/></svg>
+                <span>Download Excel</span>
+              </button>
+              <button class="button button-primary" id="add-student-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Add student</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="stats-grid" aria-label="Student and fee summary">
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Total students</span><span class="stat-icon stat-icon-blue"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20M9.5 10.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM16 11a4 4 0 0 0 0-8M17 14.5a4 4 0 0 1 4 4V20"/></svg></span></div>
+              <div class="stat-value" id="total-stat">0</div><div class="stat-note">Enrolled learners</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Fee cleared</span><span class="stat-icon stat-icon-green"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19.5 6.5"/></svg></span></div>
+              <div class="stat-value" id="cleared-stat">0</div><div class="stat-note"><span class="stat-note-dot green"></span>Paid in full this cycle</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Fee pending</span><span class="stat-icon stat-icon-amber"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span></div>
+              <div class="stat-value" id="pending-stat">0</div><div class="stat-note"><span class="stat-note-dot amber"></span>Needs follow-up</div>
+            </article>
+            <article class="stat-card stat-card-highlight">
+              <div class="stat-top"><span class="stat-label">Outstanding incl. GST</span><span class="stat-icon stat-icon-purple"><svg viewBox="0 0 24 24"><path d="M4 7.5h16v12H4zM4 10h16M8 15.5h3M7 4.5h10"/></svg></span></div>
+              <div class="stat-value" id="outstanding-stat">₹0</div><div class="stat-note">Across all students; includes GST</div>
+            </article>
+          </section>
+
+          <section class="records-card">
+            <div class="records-header">
+              <div><h2 id="records-title">All students</h2><p id="records-description">Fee balances and statuses include 18% GST.</p></div>
+              <div class="records-tools">
+                <label class="search-box" for="student-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="student-search" type="search" placeholder="Search students..." autocomplete="off" /></label>
+                <button class="icon-button" id="sort-button" type="button" aria-label="Sort students" title="Sort students"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M4 8l3-3 3 3M17 19V5M14 16l3 3 3-3"/></svg></button>
+              </div>
+            </div>
+            <div class="filter-row" role="tablist" aria-label="Filter students by fee status">
+              <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All students <span id="all-tab-count">0</span></button>
+              <button type="button" class="filter-tab" data-filter="cleared" role="tab" aria-selected="false">Cleared <span id="cleared-tab-count">0</span></button>
+              <button type="button" class="filter-tab" data-filter="pending" role="tab" aria-selected="false">Pending <span id="pending-tab-count">0</span></button>
+            </div>
+            <div class="table-wrap">
+              <table class="students-table">
+                <thead><tr><th scope="col" class="student-col">STUDENT</th><th scope="col">PROGRAM</th><th scope="col">FEE CYCLE</th><th scope="col">FEE STATUS</th><th scope="col" class="amount-col">BALANCE (INCL. GST)</th><th scope="col" class="action-col">ACTIONS</th></tr></thead>
+                <tbody id="student-rows"></tbody>
+              </table>
+              <div class="empty-state" id="empty-state" hidden>
+                <div class="empty-illustration" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><rect x="11" y="9" width="42" height="48" rx="8" fill="#F2F4FB"/><path d="M23 23h18M23 31h18M23 39h10" stroke="#8490AA" stroke-width="2.5" stroke-linecap="round"/><circle cx="47" cy="47" r="10" fill="#DAF5E9"/><path d="m43 47 2.5 2.5L51 44" stroke="#16865D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <h3 id="empty-title">Your student list is ready</h3><p id="empty-copy">Add your first learner to start tracking records and fee payments.</p>
+                <div class="empty-actions"><button class="button button-primary" id="empty-add-button" type="button">Add your first student</button><button class="text-button" id="sample-data-button" type="button">Load sample records</button></div>
+              </div>
+            </div>
+            <div class="table-footer"><span id="table-summary">Showing 0 students</span><span class="footer-hint"><span class="online-dot"></span>Changes save automatically</span></div>
+          </section>
+          <footer class="page-footer"><span>The Future Innovators LMS</span><span>Student records and fee tracking</span></footer>
+        </div>
+      </main>
+    </div>
+    <div id="dialog-root"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
